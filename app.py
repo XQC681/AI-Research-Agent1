@@ -1,7 +1,15 @@
 """Streamlit user interface."""
 import streamlit as st
 
-from agent import run_research
+import sys
+import traceback
+
+try:
+    from agent import run_research
+except Exception:
+    st.error("Could not load the agent. Copy everything below and send it to me.")
+    st.code(f"Python {sys.version}\n\n{traceback.format_exc()}")
+    st.stop()
 
 st.set_page_config(page_title="AI Research Agent", page_icon="🔎")
 st.title("🔎 AI Research Agent")
