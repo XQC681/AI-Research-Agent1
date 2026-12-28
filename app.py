@@ -9,7 +9,7 @@ st.write("Enter a topic. The agent searches the web and writes a report.")
 
 # The API key comes from Streamlit secrets, never from the code
 try:
-    api_key = st.secrets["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"]
+    api_key = st.secrets["GROQ_API_KEY"]
 except (KeyError, FileNotFoundError):
     st.error("GROQ_API_KEY is missing. Add it in your app's Settings → Secrets.")
     st.stop()
@@ -36,3 +36,4 @@ if "report" in st.session_state:
         file_name="research_report.md",
         mime="text/markdown",
     )
+     
